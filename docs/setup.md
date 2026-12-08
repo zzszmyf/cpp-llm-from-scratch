@@ -45,6 +45,20 @@ docs/      课程文档
 nvim/      Neovim 配置
 ```
 
+## 编辑器与 LSP
+
+仓库根目录的 `compile_flags.txt` 提供 clangd 使用的编译参数：
+
+```
+-std=c++17
+-O2
+-Wall
+-Wextra
+-Iinclude
+```
+
+clangd 以它所在目录为基准解析 `-Iinclude`。没有这个文件时，clangd 的 fallback 会以 `src/` 为工作目录，`-Iinclude` 被解析成 `src/include`，于是报 `matmul.h file not found`。
+
 ## 编译选项说明
 
 - `-O2`：优化，性能课会对比 `-O0/-O2/-O3`

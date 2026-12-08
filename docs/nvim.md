@@ -39,6 +39,16 @@ nvim
 | `<leader>tt` | 终端 |
 | `<leader>dc` / `<leader>du` | 继续 / DAP UI |
 
+## 头文件找不到怎么办
+
+确保仓库根目录有 `compile_flags.txt`（随仓库提供），并且 nvim 打开的是这个仓库里的文件。改完后在 nvim 里执行 `:LspRestart`。
+
+如果仍然报 `matmul.h file not found`，用下面这条命令检查 clangd 实际用的工作目录和编译参数：
+
+```bash
+clangd --check=src/matmul.cpp
+```
+
 ## 为什么调试器值得装
 
 学反向传播时，能停下来看 `dL/dW` 的每个元素，比 `printf` 强太多。在 `backward()` 里打断点，用 `<F10>` 单步，右侧 DAP UI 直接看变量。
