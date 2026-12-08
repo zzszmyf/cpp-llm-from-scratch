@@ -1,0 +1,12 @@
+CompileFlags:
+  Add: [-std=c++17, -O2, -Wall, -Wextra, -Iinclude]
+Diagnostics:
+  ClangTidy:
+    Add:
+      - performance-*
+      - bugprone-*
+      - modernize-*
+      - readability-*
+    Remove:
+      - modernize-use-trailing-return-type
+      - readability-identifier-length
